@@ -27,7 +27,7 @@ jobs:
 
       - name: Run Scraper & Airtable Update
         env:
-          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PAT}}
-          AIRTABLE_BASE_ID: ${{ secrets.CONSIDER_API_KEY }}
+          AIRTABLE_PAT: ${{ secrets.AIRTABLE_PAT}}
+          AIRTABLE_BASE_ID: "appbfApI15Q3kM6qe"
         run: |
           python finalJobTry.py
