@@ -29,6 +29,6 @@ jobs:
         env:
           AIRTABLE_PAT: ${{ secrets.AIRTABLE_PAT}}
           CONSIDER_API_KEY: ${{ secrets.CONSIDER_API_KEY }}
-          AIRTABLE_BASE_ID: "appbfApI15Q3kM6qe"
+          AIRTABLE_BASE_ID: ${{ secrets.AIRTABLE_BASE_ID }}
         run: |
           python finalJobTry.py
