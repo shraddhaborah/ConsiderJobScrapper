@@ -32,10 +32,10 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # --- Config -----------------------------------------------------------------
-BASE_ID = os.environ.get("AIRTABLE_BASE_ID", "appbfApI15Q3kM6qe")
-TABLE_ID = os.environ.get("AIRTABLE_TABLE_ID", "tblrmwp6VcRkAHvUD")
-CONSIDER_API_KEY = os.environ["CONSIDER_API_KEY"]
-AIRTABLE_TOKEN = os.environ["AIRTABLE_PAT"]
+BASE_ID = os.environ.get("AIRTABLE_BASE_ID", "appbfApI15Q3kM6qe").strip().strip("'\"")
+TABLE_ID = os.environ.get("AIRTABLE_TABLE_ID", "tblrmwp6VcRkAHvUD").strip().strip("'\"")
+CONSIDER_API_KEY = os.environ["CONSIDER_API_KEY"].strip().strip("'\"")
+AIRTABLE_TOKEN = os.environ["AIRTABLE_PAT"].strip().strip("'\"")
 
 JOBS_WANTED = 50     # API max per request is 50
 LOOKBACK = "P7D"     # ISO 8601 duration: last 7 days
