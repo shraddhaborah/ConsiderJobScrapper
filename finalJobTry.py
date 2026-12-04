@@ -19,7 +19,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # --- Config & Credential Sanitization ---------------------------------------
-BASE_ID = os.environ.get("AIRTABLE_BASE_ID", "appbfApI15Q3kM6qe").strip().strip("'\"")
+BASE_ID = os.environ.get("AIRTABLE_BASE_ID", "appuiMm3muhUPq41E").strip().strip("'\"")
 TABLE_ID = os.environ.get("AIRTABLE_TABLE_ID", "tblrmwp6VcRkAHvUD").strip().strip("'\"")
 
 raw_consider_key = os.environ.get("CONSIDER_API_KEY", "")
