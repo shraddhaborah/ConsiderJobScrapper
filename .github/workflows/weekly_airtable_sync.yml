@@ -2,7 +2,7 @@ name: Weekly Airtable Sync
 
 on:
   schedule:
-    - cron: '0 9 * * 1'
+    - cron: '0 14 * * 1'
       timezone: 'America/New_York'
   workflow_dispatch: # Allows manual test runs from the GitHub Actions tab
 
