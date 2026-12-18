@@ -2,8 +2,11 @@ name: Weekly Airtable Sync
 
 on:
   schedule:
-    - cron: '0 14 * * 1'
+    - cron: '0 14 * * 1' # Every Monday at 14:00 UTC
   workflow_dispatch: # Allows manual test runs from the GitHub Actions tab
+
+permissions:
+  contents: write
 
 jobs:
   sync:
@@ -16,6 +19,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: 'pip'
 
       - name: Install dependencies
         run: |
@@ -28,3 +32,15 @@ jobs:
           CONSIDER_API_KEY: ${{ secrets.CONSIDER_API_KEY }}
           AIRTABLE_BASE_ID: ${{ secrets.AIRTABLE_BASE_ID }}
         run: python3 finalJobTry.py
+
+      - name: Commit and push updated state files
+        run: |
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add seen_jobs.json all_scraped_jobs_history.csv
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: update scraped jobs history [skip ci]"
+            git push
+          fi
